@@ -25,12 +25,21 @@ database.connect();
 // middlewares
 app.use(express.json());
 app.use(cookieParser());
-app.use(
-    cors({
-        origin: "http://localhost:5173",
-        credentials: true,
-    })
-)
+// app.use(
+//     cors({
+//         origin: "http://localhost:5173",
+//         credentials: true,
+//     })
+// )
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://learn-nova-edtech.vercel.app",
+        "https://learn-nova-edtech-o6ytbek8y-ashutosh2128.vercel.app"
+    ],
+    credentials: true
+}))
+
 // file upload middleware
 app.use(
     fileUpload({
