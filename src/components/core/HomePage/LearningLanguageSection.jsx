@@ -1,7 +1,7 @@
 // import React from 'react'
 import HighlightText from "./HighlightText";
 import CTAButton from "./Button";
-import Know_Your_Progress from "../../../assets/Images/Know_Your_Progress.png";
+import Know_Your_Progress from "../../../assets/Images/Know_Your_progress.png";
 import Compare_with_others from "../../../assets/Images/Compare_with_others.svg";
 import Plan_your_lessons from "../../../assets/Images/Plan_your_lessons.svg";
 
