@@ -10,6 +10,7 @@ import TimelineSection from '../components/core/HomePage/TimelineSection'
 import LearningLanguageSection from '../components/core/HomePage/LearningLanguageSection'
 import InstructorSection from '../components/core/HomePage/InstructorSection'
 import Footer from '../components/common/Footer'
+import ReviewSlider from '../components/common/ReviewSlider'
 
 const Home = () => {
     return (
@@ -181,7 +182,7 @@ const Home = () => {
                     Reviews from other learners
                 </h1>
 
-                
+                <ReviewSlider/>
             </div>
 
             {/* Footer */}

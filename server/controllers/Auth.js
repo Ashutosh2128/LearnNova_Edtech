@@ -164,7 +164,9 @@ exports.login = async (req, res) => {
             user.password = undefined;
             // Set cookies for token and return success response 
             const options = {
-                expires: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+                // expires: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+                // setting cookie expiration to 24 hour similar to token expiration
+                expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
                 httpOnly: true,
             }
 

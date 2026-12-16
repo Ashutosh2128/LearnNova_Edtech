@@ -8,9 +8,9 @@ exports.auth = async (req, res, next) => {
     try {
         // Extracting JWT from request cookies, body or header
         const token = 
-            req.cookies.token ||
-            req.body.token ||
-            req.header("Authorization").replace("Bearer ", "");
+            req.cookies?.token ||
+            req.body?.token ||
+            req.header("Authorization")?.replace("Bearer ", "");
 
         // If JWT is missing, return 401 unauthorized response
         if(!token) {

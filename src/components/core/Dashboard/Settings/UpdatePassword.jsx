@@ -14,6 +14,7 @@ const UpdatePassword = () => {
 
     const [showOldPassword, setShowOldPassword] = useState(false)
     const [showNewPassword, setShowNewPassword] = useState(false)
+    const [showConfirmNewPassword, setShowConfirmNewPassword] = useState(false)
 
     const {
         register,
@@ -96,13 +97,44 @@ const UpdatePassword = () => {
                                 </span>
                             )}
                         </div>
+
+                        <div className="relative flex flex-col gap-2 lg:w-[48%]">
+                            <label htmlFor="confirmNewPassword" className="lable-style">
+                                Confirm Password
+                            </label>
+
+                            <input
+                                type={showConfirmNewPassword ? "text" : "password"}
+                                name="confirmNewPassword"
+                                id="confirmNewPassword"
+                                placeholder="Enter Confirm Password"
+                                className="form-style"
+                                {...register("confirmNewPassword", { required: true })}
+                            />
+                            <span
+                                onClick={() => setShowConfirmNewPassword((prev) => !prev)}
+                                className="absolute right-3 top-[38px] z-[10] cursor-pointer"
+                            >
+                                {showConfirmNewPassword ? (
+                                <AiOutlineEyeInvisible fontSize={24} fill="#AFB2BF" />
+                                ) : (
+                                <AiOutlineEye fontSize={24} fill="#AFB2BF" />
+                                )}
+                            </span>
+                            {errors.confirmNewPassword && (
+                                <span className="-mt-1 text-[12px] text-yellow-100">
+                                Please enter your Confirm Password.
+                                </span>
+                            )}
+                        </div>
                     </div>
                 </div>
 
                 <div className="flex justify-end gap-2">
                     <button
+                        type="button"
                         onClick={() => {
-                        navigate("/dashboard/my-profile")
+                            navigate("/dashboard/my-profile")
                         }}
                         className="cursor-pointer rounded-md bg-richblack-700 py-2 px-5 font-semibold text-richblack-50"
                     >

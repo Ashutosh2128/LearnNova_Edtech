@@ -21,7 +21,7 @@ const EditProfile = () => {
         formState: { errors },
     } = useForm();
 
-    const submitProfileForm = async (date) => {
+    const submitProfileForm = async (data) => {
         // console.log("Form Data - ", data)
         try {
             dispatch(updateProfile(token, data))
@@ -57,7 +57,7 @@ const EditProfile = () => {
                             />
                             {errors.firstName && (
                                 <span className="-mt-1 text-[12px] text-yellow-100">
-                                Please enter your first name.
+                                    Please enter your first name.
                                 </span>
                             )}
                         </div>
@@ -78,7 +78,7 @@ const EditProfile = () => {
                             />
                             {errors.lastName && (
                                 <span className="-mt-1 text-[12px] text-yellow-100">
-                                Please enter your last name.
+                                    Please enter your last name.
                                 </span>
                             )}
                         </div>
@@ -96,14 +96,14 @@ const EditProfile = () => {
                                 id="dateOfBirth"
                                 className="form-style"
                                 {...register("dateOfBirth", {
-                                required: {
-                                    value: true,
-                                    message: "Please enter your Date of Birth.",
-                                },
-                                max: {
-                                    value: new Date().toISOString().split("T")[0],
-                                    message: "Date of Birth cannot be in the future.",
-                                },
+                                    required: {
+                                        value: true,
+                                        message: "Please enter your Date of Birth.",
+                                    },
+                                    max: {
+                                        value: new Date().toISOString().split("T")[0],
+                                        message: "Date of Birth cannot be in the future.",
+                                    },
                                 })}
                                 defaultValue={user?.additionalDetails?.dateOfBirth}
                             />
@@ -128,16 +128,16 @@ const EditProfile = () => {
                                 defaultValue={user?.additionalDetails?.gender}
                             >
                                 {genders.map((ele, i) => {
-                                return (
-                                    <option key={i} value={ele}>
-                                    {ele}
-                                    </option>
-                                )
+                                    return (
+                                        <option key={i} value={ele}>
+                                            {ele}
+                                        </option>
+                                    )
                                 })}
                             </select>
                             {errors.gender && (
                                 <span className="-mt-1 text-[12px] text-yellow-100">
-                                Please enter your Date of Birth.
+                                    Please enter your Date of Birth.
                                 </span>
                             )}
                         </div>

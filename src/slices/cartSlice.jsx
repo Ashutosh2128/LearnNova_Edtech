@@ -33,9 +33,10 @@ const cartSlice = createSlice({
             state.totalItems++;
             state.total += course.price;
 
-            // Update the total quantity and price
-            localStorage.setItem("cart", JSON.stringify(state.cart));
-            localStorage.setItem("total", JSON.stringify(state.totalItems));
+            // Update to localstorage
+            localStorage.setItem("cart", JSON.stringify(state.cart))
+            localStorage.setItem("total", JSON.stringify(state.total))
+            localStorage.setItem("totalItems", JSON.stringify(state.totalItems))
             // show toast
             toast.success("Course added to cart");
         },
@@ -51,7 +52,7 @@ const cartSlice = createSlice({
                 // Update to localstorage
                 localStorage.setItem("cart", JSON.stringify(state.cart));
                 localStorage.setItem("total", JSON.stringify(state.total));
-                localStorage.setTime("totalItems", JSON.stringify(state.totalItems));
+                localStorage.setItem("totalItems", JSON.stringify(state.totalItems));
                 // show toast
                 toast.success("Course removed from cart");
             }

@@ -1,10 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-    courseSectionsData: [],
+    courseSectionData: [],
     courseEntireData: [],
     completedLectures: [],
-    totalNoOfLecture: 0,
+    totalNoOfLectures: 0,
 }
 
 const viewCourseSlice = createSlice({
@@ -12,7 +12,7 @@ const viewCourseSlice = createSlice({
     initialState,
     reducers: {
         setCourseSectionData: (state, action) => {
-            state.courseSectionsData = action.payload
+            state.courseSectionData = action.payload
         },
         setEntireCourseData: (state, action) => {
             state.courseEntireData = action.payload;

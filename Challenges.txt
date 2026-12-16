@@ -1,0 +1,95 @@
+1. First Challenge:
+"One challenge I faced was related to JWT authentication while implementing the change password functionality.
+
+Initially, I configured my JWT token to expire after 24 hours, but I had accidentally configured the authentication cookie to expire after 3 days.
+
+Because of this mismatch, even after the JWT expired, the cookie remained in the browser and continued sending the expired token with subsequent requests.
+
+In my authentication middleware, I was checking the cookie before the Authorization header. As a result, the middleware picked the expired token and JWT verification failed, returning a 'Token is invalid' response.
+
+To resolve this, I aligned the cookie expiration with the JWT expiration to 24 hours. I also identified that prioritizing the Authorization header would prevent an old cookie from overriding a valid Bearer token.
+
+Additionally, I planned to use Axios interceptors to handle 401 Unauthorized responses centrally, clear the authentication state, and redirect users to the login page when their session expires."
+
+
+
+
+2. Second Challenge:
+"One issue I faced was related to Redux state persistence. Initially, I was initializing the user object as null inside my profile slice. So whenever I refreshed the browser, the Redux store was recreated and all the user information disappeared from the UI, even though I had already stored the user details in localStorage.
+
+To solve this, I initialized the user state by checking whether user information was available in localStorage. If it existed, I parsed the stored JSON data and used it as the initial Redux state; otherwise, I initialized it as null.
+
+This helped me maintain the user's profile information across browser refreshes."
+
+What I learned
+- Importance of localStorage.
+- Redux state initialization.
+- JSON.stringify() and JSON.parse().
+- Difference between persistent storage and in-memory state.
+- Maintaining UI state after browser refresh.
+
+Remember the difference:
+Redux:
+- Stores application state in memory
+- State resets on page refresh by default
+- Useful for accessing user data across component
+localStorage:
+- Stores data persistently in the browser
+- Data remains after refresh
+- Useful for restoring selected state after refresh
+
+
+
+
+
+
+
+
+3. Third Challenge:
+- How backend response affects frontend state and UI synchronization.
+- UI not reflecting section/subsection updates
+1. The problem I faced
+While developing LearnNova, I was working on the Instructor Course Builder, where instructors can create, edit, and delete course sections and subsections.
+
+Creating sections and subsections was working perfectly. However, when I edited or deleted an existing section or subsection, the changes were successfully performed on the backend, but they weren't properly reflected in the frontend UI.
+
+So, even though the database was updated, the UI was still showing the previous data.
+2. What was the root cause?
+The issue was in my backend API response.
+
+Initially, after performing an update or deletion, my backend was returning only a success status and a message, something like:
+return res.json({
+    success: true,
+    message: "Section updated successfully"
+});
+
+
+The operation was successful on the server, but the frontend wasn't receiving the updated section or course data in the response.
+
+As a result, my frontend didn't have the latest data to properly update the displayed course builder UI.
+3. How did I solve it?
+I modified my backend controllers to return the updated data along with the success message.
+
+For example, after updating a section, I fetched the updated course/section data and returned it in the API response.
+const updatedSection = await Section.findById(sectionId)
+    .populate("subSection");
+
+return res.json({
+    success: true,
+    data: updatedSection,
+    message: "Section updated successfully",
+});
+
+
+Similarly, after deleting or updating a subsection, I ensured that the backend returned the updated section/course information required by the frontend.
+
+The frontend could then use the API response to update its state and display the latest information without showing stale data.
+
+- How to explain it to interviewer:
+One of the challenges I faced while developing LearnNova was that when instructors edited or deleted a course section or subsection, the changes were successfully updated in the database but weren't reflected in the UI.
+
+After debugging, I found that the issue was in my backend API response. Initially, I was returning only a success status and a message after performing these operations, without sending the updated data back to the frontend.
+
+I solved this by modifying the backend controllers to return the updated section or course data along with the response. This allowed the frontend to receive the latest data and reflect the changes properly in the UI.
+
+Through this, I learned how important proper API response design is for keeping the frontend state synchronized with the backend.

@@ -77,7 +77,7 @@ router.get("/getAllCourses", getAllCourses);
 // Get Details for a specific Courses
 router.post("/getCourseDetails", getCourseDetails);
 // Get Details for a specific courses
-router.post("/getFullCourseDetails", auth, isStudent, getFullCourseDetails);
+router.post("/getFullCourseDetails", auth, getFullCourseDetails);
 // Edit Course routes
 router.post("/editCourse", auth, isInstructor, editCourse);
 // Get all Courses Under a Specific Instructor

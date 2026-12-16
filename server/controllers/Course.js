@@ -145,7 +145,7 @@ exports.editCourse = async (req, res) => {
         }
 
         // If thumbnail image is found, update it
-        if(req.files) {
+        if(req.files && req.files.thumbnailImage) {
             console.log("Thumbnail update");
             const thumbnail = req.files.thumbnailImage;
             const thumbnailImage = await uploadImageToCloudinary(thumbnail, process.env.FOLDER_NAME);
@@ -154,7 +154,7 @@ exports.editCourse = async (req, res) => {
 
         // Update only the field that are present in the request body
         for(const key in updates) {
-            if(updates.hasOwnProperty(key) && key !== courseId) {
+            if(Object.prototype.hasOwnProperty.call(updates, key) && key !== "courseId") {
                 if(key === "tag" || key === "instructions") course[key] = JSON.parse(updates[key]);
                 else course[key] = updates[key];
             }
@@ -227,7 +227,7 @@ exports.getAllCourses = async (req, res) => {
     }
 }
 
-// Get One Single Course Details
+// Get One Single Course Details - to view before buying
 exports.getCourseDetails = async(req, res) => {
     try {
         const { courseId } = req.body;
@@ -326,12 +326,12 @@ exports.getFullCourseDetails = async (req, res) => {
             })
         }
 
-        if (courseDetails.status === "Draft") {
-            return res.status(403).json({
-                success: false,
-                message: `Accessing a draft course is forbidden`,
-            });
-        }
+        // if (courseDetails.status === "Draft") {
+        //     return res.status(403).json({
+        //         success: false,
+        //         message: `Accessing a draft course is forbidden`,
+        //     });
+        // }
 
         let totalDurationInSeconds = 0;
         courseDetails.courseContent.forEach((content) => {

@@ -22,6 +22,7 @@ const About = () => {
                     <header className="mx-auto py-20 text-4xl font-semibold lg:w-[70%]">
                         Driving Innovation in Online Education for a
                         <HighlightText text={"Brighter Future"} />
+                        
                         <p className="mx-auto mt-3 text-center text-base font-medium text-richblack-300 lg:w-[95%]">
                             Studynotion is at the forefront of driving innovation in online education. We're passionate about creating a brighter future by offering cutting-edge courses leveraging emerging technologies, and nurturing a vibrant learning community.
                         </p>
@@ -51,6 +52,7 @@ const About = () => {
                             <h1 className="bg-gradient-to-br from-[#833AB4] via-[#FD1D1D] to-[#FCB045] bg-clip-text text-4xl font-semibold text-transparent lg:w-[70%]">
                                 Our Founding Story
                             </h1>
+
                             <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
                                 Our e-learning platform was born out of a shared vision and
                                 passion for transforming education. It all began with a group of
@@ -58,6 +60,7 @@ const About = () => {
                                 the need for accessible, flexible, and high-quality learning
                                 opportunities in a rapidly evolving digital world.
                             </p>
+
                             <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
                                 As experienced educators ourselves, we witnessed firsthand the
                                 limitations and challenges of traditional education systems. We
@@ -83,6 +86,7 @@ const About = () => {
                             <h1 className="bg-gradient-to-b from-[#FF512F] to-[#F09819] bg-clip-text text-4xl font-semibold text-transparent lg:w-[70%] ">
                                 Our Vision
                             </h1>
+
                             <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
                                 With this vision in mind, we set out on a journey to create an
                                 e-learning platform that would revolutionize the way people
@@ -92,10 +96,12 @@ const About = () => {
                                 dynamic and interactive learning experience.
                             </p>
                         </div>
+
                         <div className="my-24 flex lg:w-[40%] flex-col gap-10">
                             <h1 className="bg-gradient-to-b from-[#1FA2FF] via-[#12D8FA] to-[#A6FFCB] text-transparent bg-clip-text text-4xl font-semibold lg:w-[70%] ">
                                 Our Mission
                             </h1>
+
                             <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
                                 Our mission goes beyond just delivering courses online. We wanted to create a vibrant community of learners, where individuals can connect, collaborate, and learn from one another. We believe that knowledge thrives in an environment of sharing and dialogue, and we foster this spirit of collaboration through forums, live sessions, and networking opportunities.
                             </p>
@@ -105,6 +111,7 @@ const About = () => {
             </section>
 
             <StatsComponenet />
+
             <section className="mx-auto mt-20 flex w-11/12 max-w-maxContent flex-col justify-between gap-10 text-white">
                 <LearningGrid />
                 <ContactFormSection />
@@ -115,9 +122,11 @@ const About = () => {
                 <h1 className="text-center text-4xl font-semibold mt-8">
                     Reviews from other learners
                 </h1>
+
                 {/* <ReviewSlider /> */}
                 <ReviewSlider />
             </div>
+
             {/* <Footer /> */}
             <Footer />
 
