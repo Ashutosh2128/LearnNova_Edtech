@@ -31,14 +31,33 @@ app.use(cookieParser());
 //         credentials: true,
 //     })
 // )
+// app.use(cors({
+//     origin: [
+//         "http://localhost:5173",
+//         "https://learn-nova-edtech.vercel.app",
+//         "https://learn-nova-edtech-o6ytbek8y-ashutosh2128.vercel.app"
+//     ],
+//     credentials: true
+// }))
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://learn-nova-edtech.vercel.app",
-        "https://learn-nova-edtech-o6ytbek8y-ashutosh2128.vercel.app"
-    ],
+    origin: function (origin, callback) {
+        const allowedOrigins = [
+            "http://localhost:5173",
+            "https://learn-nova-edtech.vercel.app"
+        ];
+
+        if (
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            /^https:\/\/learn-nova-edtech-[a-z0-9]+-ashutosh2128\.vercel\.app$/.test(origin)
+        ) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
-}))
+}));
 
 // file upload middleware
 app.use(
